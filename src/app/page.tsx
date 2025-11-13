@@ -1,6 +1,23 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { getEnvironments, addEnvironment } from "./actions";
 
 export default function Home() {
+  const [newEnvironment, setNewEnvironment] = useState("");
+  const [environments, setEnvironments] = useState<string[]>([]);
+
+  useEffect(() => {
+    getEnvironments().then(setEnvironments);
+  }, []);
+
+  async function addNewEnvironment() {
+    await addEnvironment(newEnvironment);
+    setNewEnvironment("");
+    await getEnvironments();
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
@@ -22,7 +39,7 @@ export default function Home() {
               href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
               className="font-medium text-zinc-950 dark:text-zinc-50"
             >
-              Templates
+              Templates 123
             </a>{" "}
             or the{" "}
             <a
@@ -33,6 +50,23 @@ export default function Home() {
             </a>{" "}
             center.
           </p>
+          <input
+            placeholder="New Environment"
+            value={newEnvironment}
+            onChange={(e) => setNewEnvironment(e.target.value)}
+            className="border-black border-2"
+          />
+          <button
+            onClick={addNewEnvironment}
+            className="border-black border-2 hover:text-white hover:bg-black rounded"
+          >
+            Add Environment
+          </button>
+          <ul className="list-disc list-inside">
+            {environments.map(function (environment) {
+              return <li key={environment}>{environment}</li>;
+            })}
+          </ul>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
